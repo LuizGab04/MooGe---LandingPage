@@ -1,13 +1,16 @@
 import { Navbar } from '@/components/layout/Navbar'
 import { Footer } from '@/components/layout/Footer'
 import { Hero } from '@/components/sections/Hero'
-import { LogoCloud } from '@/components/sections/LogoCloud'
-import { Metrics } from '@/components/sections/Metrics'
+/*
+ * Fora da página por enquanto (os arquivos continuam em sections/):
+ *  - LogoCloud    → "Empresas que já usam": entra quando houver parceiros autorizados.
+ *  - Metrics      → "Resultados": entra quando houver números reais medidos.
+ *  - Testimonials → "Depoimentos": entra com depoimentos reais e autorizados.
+ */
 import { ProductShowcase } from '@/components/sections/ProductShowcase'
 import { AppCampo } from '@/components/sections/AppCampo'
 import { Features } from '@/components/sections/Features'
 import { HowItWorks } from '@/components/sections/HowItWorks'
-import { Testimonials } from '@/components/sections/Testimonials'
 import { Pricing } from '@/components/sections/Pricing'
 import { Faq } from '@/components/sections/Faq'
 import { FinalCta } from '@/components/sections/FinalCta'
@@ -26,13 +29,10 @@ export default function App() {
 
       <main id="conteudo">
         <Hero />
-        <LogoCloud />
-        <Metrics />
         <ProductShowcase />
         <AppCampo />
         <Features />
         <HowItWorks />
-        <Testimonials />
         <Pricing />
         <Faq />
         <FinalCta />

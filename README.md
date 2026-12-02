@@ -31,7 +31,7 @@ src/config/brand.ts
 ```
 
 Todos os componentes leem desse arquivo. O `<title>` e as metatags ficam em `index.html`
-(HTML estático, atualizado à mão). **Ainda são placeholders:** razão social, domínio e redes sociais.
+(HTML estático, atualizado à mão). **Pendente:** razão social; redes sociais entram quando os perfis oficiais existirem.
 
 ## Imagens (logo, ícone do app e prints)
 
@@ -47,7 +47,8 @@ usadas pelo site foram recortadas e otimizadas e são importadas por `src/config
 | `src/assets/brand/mark.png`           | só o pino — barra de título das prints                    |
 | `src/assets/screens/*.png`            | prints reais do painel — hero e seção "Plataforma"        |
 | `src/assets/photos/pasto.jpg`         | foto de pasto — fundo da chamada final (contato)          |
-| `public/favicon.png`, `apple-touch-icon.png`, `og-image.png` | favicon e prévia de compartilhamento |
+| `public/favicon.ico`, `favicon-*.png`, `apple-touch-icon.png`, `icon-*.png`, `site.webmanifest` | favicons (abas, Safari/macOS, iPhone, atalhos) |
+| `public/og-image.png` | prévia de compartilhamento |
 
 A versão `dark` da logo troca o verde por creme para ler bem no tema escuro; o componente
 `<Logo />` alterna entre as duas pela classe `.dark`. Para atualizar uma print, substitua o PNG em
@@ -104,18 +105,41 @@ src/
 └─ components/
    ├─ ui/                     Button, Icon, Container, Reveal, SectionHeading, Logo, ScreenFrame
    ├─ layout/                 Navbar, Footer
-   └─ sections/               Hero, LogoCloud, Metrics, ProductShowcase, AppCampo, Features,
-                              HowItWorks, Testimonials, Pricing, Faq, FinalCta
+   └─ sections/               Hero, ProductShowcase, AppCampo, Features, HowItWorks,
+                              Pricing, Faq, FinalCta  (+ LogoCloud, Metrics,
+                              Testimonials, fora da página por ora)
 ```
 
 Ícones vêm do **Material Symbols Outlined** (mesma família do mock), carregado por fonte e
 encapsulado em `<Icon name="monitor_heart" />`.
 
-## Conteúdo é placeholder
+> **Trocou o favicon?** Suba o `?v=N` nos links de `index.html` (e no `site.webmanifest`). O Safari
+> no macOS guarda favicons num cache próprio e só busca o novo quando a URL muda.
 
-As telas do produto (hero e "Plataforma") são **prints reais**. O app de celular ainda não tem
-prints: a seção "App de campo" usa um diagrama do fluxo. Já números, depoimentos, nomes de fazendas, logotipos de clientes e preços são **ilustrativos** e
-estão marcados com comentário no topo de cada arquivo. Substitua antes de publicar.
+## Planos e login
 
-O formulário de newsletter no rodapé não tem backend — há um `TODO` no arquivo indicando onde
-plugar a API.
+- A seção **Planos** não mostra valores: é um cartão único de "Valor sob proposta" com o que está
+  incluído e o botão "Solicitar proposta" (WhatsApp).
+- O botão **Entrar** abre o painel web em `BRAND.appUrl` (`https://gestor.mooge.com.br`).
+- A faixa "Empresas que já usam" (`LogoCloud`) está fora da página por enquanto; o componente
+  continua no projeto para ser reativado em `App.tsx`.
+
+## Conteúdo: só o que é real
+
+O site só afirma o que o produto já faz: as telas são **prints reais** do painel e os textos
+descrevem o que aparece nelas e no app de campo (balança, bastão leitor e fila offline). O app de
+celular ainda não tem prints — a seção "App de campo" usa um diagrama do fluxo.
+
+Ficam **fora da página** até haver dados reais (os componentes continuam em `sections/` e são
+reativados em `App.tsx`):
+
+| Seção | Arquivo | Volta quando houver |
+| --- | --- | --- |
+| Empresas que já usam | `LogoCloud.tsx` | parceiros com autorização de uso da marca |
+| Resultados | `Metrics.tsx` | números medidos em clientes |
+| Depoimentos | `Testimonials.tsx` | depoimentos reais e autorizados |
+
+> Esses três arquivos ainda contêm o conteúdo de exemplo antigo — troque os dados antes de reativar.
+
+Também foram retirados: valores e níveis de plano, prazos de implantação, SLA, integrações não
+confirmadas, redes sociais, links para páginas que não existem e a newsletter sem backend.

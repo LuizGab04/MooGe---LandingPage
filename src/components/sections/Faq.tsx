@@ -2,11 +2,9 @@
  * ============================================================
  *  SEÇÃO FAQ — PERGUNTAS FREQUENTES
  * ============================================================
- *  ATENÇÃO: todo o conteúdo desta seção (perguntas, respostas,
- *  prazos de implantação, SLA de atendimento e integrações
- *  citadas) é PLACEHOLDER ilustrativo. Antes de publicar,
- *  valide cada resposta com os times de produto, jurídico e
- *  suporte e substitua os números pelos dados reais.
+ *  As respostas só afirmam o que o produto já faz (prints do
+ *  sistema + app de campo). Prazos, contratos, integrações e
+ *  certificações entram aqui apenas quando estiverem confirmados.
  */
 
 import { useState } from 'react'
@@ -28,45 +26,39 @@ type FaqItem = {
 const FAQ_ITEMS: readonly FaqItem[] = [
   {
     id: 'conectividade',
-    question: 'Preciso de internet no curral para usar a plataforma?',
+    question: 'Preciso de internet no curral para usar o app?',
     answer:
-      'Não. O aplicativo de campo funciona offline: o manejo é registrado no celular mesmo sem sinal — pesagem, aplicação de vermífugo, leitura de brinco eletrônico — e sincroniza sozinho assim que o aparelho reencontra rede ou Wi-Fi na sede. Só o painel web, usado no escritório, exige conexão ativa.',
+      'Não. Sem sinal, cada registro feito no app de campo — pesagem, leitura de chip, vacina, tratamento — fica guardado numa fila offline no próprio aparelho e é enviado assim que o celular volta a ter conexão. O painel web, usado pelo gestor, precisa de internet.',
   },
   {
-    id: 'veterinario',
-    question: 'Funciona com o veterinário que já atende a minha fazenda?',
+    id: 'dispositivos',
+    question: 'Quais dispositivos da fazenda o app usa?',
     answer:
-      'Sim, e essa é a ideia. Você convida o responsável técnico como usuário externo, com acesso apenas aos lotes e protocolos sanitários que interessam a ele. O veterinário prescreve, ajusta doses e assina o protocolo dentro da plataforma; você continua dono do cadastro. Não há exigência de contratar um profissional nosso.',
+      'O app se conecta à balança, para o peso entrar direto no registro do animal, e ao bastão leitor de chip, para identificar o animal sem digitar número. Fale com a gente para confirmar se o seu modelo é compatível.',
+  },
+  {
+    id: 'fazendas',
+    question: 'Consigo gerenciar mais de uma fazenda?',
+    answer:
+      'Sim. Cada propriedade rural fica cadastrada no sistema e você troca entre elas pelo seletor no topo do menu, sem precisar de outra conta.',
   },
   {
     id: 'importacao',
-    question: 'Como importo o rebanho que já tenho hoje?',
+    question: 'Como coloco no sistema o rebanho que já tenho?',
     answer:
-      'Pela planilha que você já usa. Aceitamos XLSX e CSV com as colunas mapeadas na importação assistida — número de brinco, sexo, categoria, data de nascimento, lote e peso da última pesagem. Quem já usa brinco eletrônico pode subir a leitura direto do bastão. Rebanhos em caderno são digitados pela nossa equipe no onboarding, sem custo adicional. A migração da base histórica completa (anos anteriores) faz parte do plano Corporativo.',
+      'O painel tem um módulo de Importar dados para trazer o que você já tem. Também dá para cadastrar animais, piquetes e lotes de entrada direto no sistema. Na conversa inicial vemos juntos o melhor caminho para o seu caso.',
   },
   {
-    id: 'rastreabilidade',
-    question: 'Atende à exigência de rastreabilidade para exportação?',
+    id: 'carencia',
+    question: 'Como funciona o controle de carência?',
     answer:
-      'A plataforma mantém o histórico individual exigido: identificação, movimentações, GTA vinculada, protocolos aplicados e controle de carência de cada medicamento, com relatórios prontos para auditoria e para o formato do SISBOV. A certificação em si é emitida pela certificadora credenciada — nós entregamos a documentação organizada para a vistoria, não substituímos o órgão.',
+      'Quando um animal recebe medicamento, ele entra em carência e o sistema bloqueia venda e abate até o fim do prazo. Os animais em carência aparecem destacados na tela de saúde.',
   },
   {
-    id: 'implantacao',
-    question: 'Quanto tempo leva a implantação?',
+    id: 'preco',
+    question: 'Quanto custa?',
     answer:
-      'Quatro semanas, no cronograma padrão. Rebanhos grandes ou com cadastro desorganizado podem chegar a seis; uma fazenda de até 3.000 cabeças com planilha organizada costuma operar em duas. O que mais alonga o prazo é a conferência do inventário farmacológico e o acerto de lotes divergentes — etapa que fazemos junto com o seu time, não no lugar dele.',
-  },
-  {
-    id: 'propriedade-dados',
-    question: 'Os dados do meu rebanho são meus?',
-    answer:
-      'São. Você é o controlador dos dados e pode exportar tudo em CSV a qualquer momento, inclusive ao encerrar o contrato — sem taxa de saída e sem fidelidade. Não vendemos, não repassamos e não usamos informação identificável da sua propriedade para terceiros. O tratamento segue a LGPD e está descrito em contrato.',
-  },
-  {
-    id: 'sistemas-de-producao',
-    question: 'Funciona para confinamento e também para cria e recria?',
-    answer:
-      'Sim, os dois. No confinamento o foco é conversão alimentar, GMD e custo por arroba produzida por lote. Na cria e recria a plataforma acompanha estação de monta, IATF, diagnóstico de gestação e rodízio de piquetes no pasto rotacionado. Propriedades em ciclo completo operam os dois modos no mesmo cadastro, sem duplicar animais.',
+      'O valor é definido em proposta, de acordo com o tamanho do rebanho, o número de propriedades e quem vai usar o sistema. Chame no WhatsApp ou mande um e-mail para receber a sua.',
   },
 ]
 
@@ -100,7 +92,7 @@ export function Faq() {
                 eyebrow="DÚVIDAS"
                 eyebrowIcon="support_agent"
                 title="As perguntas que chegam antes da primeira visita"
-                description="Conectividade no campo, migração do cadastro, conformidade e prazo de implantação — respondidos do jeito que a gente responderia no telefone."
+                description="Internet no campo, dispositivos, cadastro do rebanho e proposta — respondidos de forma direta."
               />
 
               <Reveal delay={120}>
@@ -114,8 +106,7 @@ export function Faq() {
                         Não achou sua dúvida?
                       </h3>
                       <p className="font-body-sm text-body-sm text-on-surface-variant text-pretty">
-                        Fale com alguém que entende de curral, não com um robô de triagem. Resposta
-                        em até 1 dia útil.
+                        Chame a equipe {BRAND.name} no WhatsApp ou por e-mail.
                       </p>
                     </div>
                   </div>
@@ -127,7 +118,7 @@ export function Faq() {
                     variant="outlined"
                     className="mt-5 w-full"
                   >
-                    Falar com um especialista
+                    Falar no WhatsApp
                     <Icon name="arrow_forward" size={18} />
                   </Button>
 
@@ -211,12 +202,6 @@ export function Faq() {
               })}
             </ul>
 
-            <Reveal delay={FAQ_ITEMS.length * 70}>
-              <p className="mt-8 flex items-center gap-2 font-body-sm text-body-sm text-on-surface-variant">
-                <Icon name="verified_user" size={18} className="shrink-0 text-primary" />
-                Contrato sem fidelidade mínima, importação assistida do rebanho atual na entrada e exportação completa na saída.
-              </p>
-            </Reveal>
           </div>
         </div>
       </Container>

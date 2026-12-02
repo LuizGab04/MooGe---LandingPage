@@ -82,13 +82,12 @@ export function FinalCta() {
                   id="contato-titulo"
                   className="font-headline-lg text-headline-lg text-on-brand text-balance md:font-display-lg md:text-display-lg lg:text-display-xl"
                 >
-                  Coloque o próximo lote sob protocolo já no primeiro mês
+                  Vamos ver o {BRAND.name} com o rebanho da sua fazenda
                 </h2>
 
                 <p className="max-w-xl font-body-lg text-body-lg text-on-brand text-pretty opacity-90">
-                  Mostramos a plataforma com o seu cenário: brincos eletrônicos do rebanho,
-                  calendário de vermifugação e clostridiose, carência de medicamento por lote e o
-                  custo por arroba chegando ao fechamento. Sem planilha paralela.
+                  Mostramos o painel web e o app de campo com balança, bastão e fila offline, e
+                  montamos uma proposta para a sua operação.
                 </p>
 
                 <div className="mt-2 flex flex-col gap-inline-gap sm:flex-row sm:items-center">
@@ -162,11 +161,6 @@ export function FinalCta() {
           </div>
         </Reveal>
 
-        <Reveal delay={120}>
-          <p className="mt-6 text-center font-body-sm text-body-sm text-on-surface-variant text-pretty">
-            Resposta em até 1 dia útil · Demonstração de 30 minutos, sem compromisso.
-          </p>
-        </Reveal>
       </Container>
     </section>
   )

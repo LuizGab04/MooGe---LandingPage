@@ -25,8 +25,8 @@ const MASCARA_GRADE =
 
 /** Garantias exibidas logo abaixo dos CTAs. */
 const GARANTIAS = [
-  'Demonstração de 30 min, sem compromisso',
-  'Implantação em 4 semanas',
+  'Painel web + app de campo',
+  'Balança e bastão leitor conectados',
   'Funciona offline no curral',
 ] as const
 

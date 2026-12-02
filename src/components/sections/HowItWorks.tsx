@@ -1,9 +1,8 @@
 /**
- * Seção “Como funciona” — cronograma de implantação em 4 semanas.
+ * Seção “Como funciona” — como a fazenda começa a usar o MooGe.
  *
- * ATENÇÃO: todos os prazos, números e descrições abaixo são PLACEHOLDERS
- * ilustrativos. Substituir pelos dados reais de onboarding quando o processo
- * comercial estiver definido.
+ * Sem prazos, custos ou garantias: quando o processo comercial e de
+ * implantação estiver definido, acrescente aqui com os dados reais.
  */
 
 import { Container } from '@/components/ui/Container'
@@ -15,31 +14,27 @@ import { BRAND, CTA } from '@/config/brand'
 const STEPS = [
   {
     number: '01',
-    week: 'Semana 1',
-    icon: 'qr_code_scanner',
-    title: 'Cadastro do rebanho',
-    text: 'Importamos sua planilha de lotes ou lemos os brincos eletrônicos direto no curral. Cada animal entra com categoria, peso de entrada e histórico já vinculados.',
+    icon: 'forum',
+    title: 'Conversa e proposta',
+    text: 'Entendemos o tamanho do rebanho, quantas propriedades e quem vai usar, e enviamos uma proposta.',
   },
   {
     number: '02',
-    week: 'Semana 2',
-    icon: 'vaccines',
-    title: 'Protocolos configurados',
-    text: 'Seu veterinário monta os protocolos sanitários e reprodutivos na plataforma — vermifugação, clostridiose, IATF — com carência de medicamento calculada automaticamente por lote.',
+    icon: 'upload_file',
+    title: 'Cadastro da fazenda',
+    text: 'Propriedades, piquetes e animais entram no sistema — digitados ou pelo módulo Importar dados.',
   },
   {
     number: '03',
-    week: 'Semana 3',
-    icon: 'groups',
-    title: 'Equipe treinada',
-    text: 'Treinamento prático com o time de campo e o app no celular do curral. Funciona sem sinal: os lançamentos sincronizam assim que a conexão volta.',
+    icon: 'contactless',
+    title: 'App no curral',
+    text: 'A equipe usa o app com a balança e o bastão leitor. Sem internet, os registros ficam na fila offline.',
   },
   {
     number: '04',
-    week: 'Semana 4',
-    icon: 'insights',
-    title: 'Indicadores rodando',
-    text: 'GMD por lote, custo por arroba produzida e rastreabilidade completa no painel. A trilha de auditoria fica pronta para conformidade e para o frigorífico.',
+    icon: 'dashboard',
+    title: 'Gestão no painel',
+    text: 'O gestor acompanha rebanho, piquetes, saúde e financeiro no painel web, de qualquer lugar.',
   },
 ]
 
@@ -60,20 +55,20 @@ export function HowItWorks() {
       <Container className="relative">
         <Reveal className="mx-auto flex max-w-3xl flex-col items-center gap-4 text-center">
           <span className="inline-flex w-fit items-center gap-2 rounded-full border border-on-brand/30 bg-on-brand/10 px-3 py-1.5 font-label-caps text-label-caps text-on-brand uppercase">
-            <Icon name="schedule" size={16} />
-            Implantação em 4 semanas
+            <Icon name="route" size={16} />
+            Como começar
           </span>
 
           <h2
             id="como-funciona-titulo"
             className="font-headline-lg text-headline-lg text-on-brand text-balance md:font-display-lg md:text-display-lg"
           >
-            Do primeiro cadastro ao indicador auditável
+            Do primeiro contato ao rebanho no painel
           </h2>
 
           <p className="font-body-lg text-body-lg opacity-90 text-pretty">
-            Nada de projeto de seis meses. A equipe de implantação fica ao lado do seu time até o
-            rebanho inteiro estar na plataforma e os números baterem com o que acontece no curral.
+            Quatro passos para a fazenda sair do caderno e da planilha e passar a registrar tudo
+            no {BRAND.name}.
           </p>
         </Reveal>
 
@@ -103,11 +98,7 @@ export function HowItWorks() {
                 </span>
 
                 <div className="min-w-0 md:mt-6">
-                  <span className="font-label-caps text-label-caps uppercase opacity-80">
-                    {step.week}
-                  </span>
-
-                  <h3 className="mt-2 flex items-center gap-2 font-headline-sm text-headline-sm text-on-brand">
+                  <h3 className="flex items-center gap-2 font-headline-sm text-headline-sm text-on-brand">
                     <Icon name={step.icon} size={20} className="shrink-0 opacity-80" />
                     {step.title}
                   </h3>
@@ -126,11 +117,10 @@ export function HowItWorks() {
           <div className="flex flex-col gap-6 rounded-xl bg-primary-fixed p-6 text-on-primary-fixed md:flex-row md:items-center md:justify-between md:p-8">
             <div className="max-w-2xl">
               <p className="font-headline-sm text-headline-sm">
-                No 30º dia o seu rebanho já está rastreado, protocolado e medido.
+                Quer ver como fica com o rebanho da sua fazenda?
               </p>
               <p className="mt-2 font-body-md text-body-md">
-                A implantação é conduzida pelo time da {BRAND.name}, sem custo adicional e sem
-                parar a rotina do confinamento ou do pasto rotacionado.
+                Mostramos o painel e o app de campo e montamos uma proposta para a sua operação.
               </p>
             </div>
 
