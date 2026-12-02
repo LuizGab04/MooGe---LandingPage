@@ -6,7 +6,7 @@
  *  Logo, ícone do app e prints do sistema ficam em
  *  `src/assets/brand` e `src/assets/screens` (ver src/config/assets.ts).
  *
- *  PENDENTE: razão social, domínio e redes sociais ainda são
+ *  PENDENTE: razão social e redes sociais ainda são
  *  placeholders — trocar pelos dados reais.
  */
 
@@ -20,7 +20,7 @@ export const BRAND = {
   /** Descrição de uma linha usada em SEO e no rodapé. */
   description:
     'Gestão de rebanho na web e app de campo conectado à balança e ao bastão leitor — com fila offline para quem trabalha longe do sinal.',
-  domain: 'suaempresa.com.br',
+  domain: 'mooge.com.br',
   email: 'mooge.tecnologia@gmail.com',
   /** Número de contato — atende por WhatsApp. */
   phone: '+55 (61) 9 9111-7168',
@@ -48,4 +48,6 @@ export const NAV_LINKS = [
 export const CTA = {
   primary: { label: 'Agendar demonstração', href: '#contato' },
   secondary: { label: 'Ver a plataforma', href: '#plataforma' },
+  /** Tela de login do sistema web. Quem já está logado vai direto para o painel. */
+  login: { label: 'Entrar', href: 'https://gestor.mooge.com.br/login' },
 } as const

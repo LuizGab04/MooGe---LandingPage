@@ -2,8 +2,7 @@
  * Navbar — cabeçalho fixo da landing page.
  *
  * A marca é a logo oficial (`<Logo />`, versões clara/escura). Os links vêm de
- * `NAV_LINKS`. O link "Entrar" aponta para a seção de contato até que a URL do
- * painel web esteja definida — substituir quando houver.
+ * `NAV_LINKS`. O botão "Entrar" leva à tela de login do sistema web (`CTA.login`).
  */
 
 import { useEffect, useState } from 'react'
@@ -112,8 +111,8 @@ export function Navbar() {
               <Icon name={theme === 'dark' ? 'light_mode' : 'dark_mode'} size={20} />
             </button>
 
-            <Button href="#contato" variant="text" size="sm" className="hidden md:inline-flex">
-              Entrar
+            <Button href={CTA.login.href} variant="text" size="sm" className="hidden md:inline-flex">
+              {CTA.login.label}
             </Button>
 
             <Button href={CTA.primary.href} size="sm" className="hidden md:inline-flex">
@@ -170,13 +169,13 @@ export function Navbar() {
                 {CTA.primary.label}
               </Button>
               <Button
-                href="#contato"
+                href={CTA.login.href}
                 variant="outlined"
                 size="md"
                 className="w-full"
                 onClick={() => setMenuOpen(false)}
               >
-                Entrar
+                {CTA.login.label}
               </Button>
             </div>
           </nav>
